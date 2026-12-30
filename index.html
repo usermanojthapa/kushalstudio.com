@@ -1414,9 +1414,13 @@ section {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   gap: 1rem;
-  align-items: start;
+  align-items: stretch;
+}
+.contact-grid > * { min-width: 0; }
+@media (min-width: 961px) {
+  .contact-grid .contact-info { align-content: space-between; }
 }
 
 .contact-info {
